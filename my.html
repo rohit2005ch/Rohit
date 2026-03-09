@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Rohit portfolio</title>
+    <!-- Font Awesome 6 (free) for icons & socials -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2b4d71 0%, #6d8fb2 100%);
+            min-height: 100vh;
+            padding: 24px 18px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating stickers / decorative logos (colorful) */
+        .sticker {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.3;
+            color: rgba(255, 245, 150, 0.8);
+            z-index: 1;
+            pointer-events: none;
+            animation: floatSticker 16s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatSticker {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(20px, -25px) rotate(12deg); }
+        }
+
+        .sticker-1 { top: 3%; left: 5%; animation-duration: 19s; color: #ffe68f; }
+        .sticker-2 { bottom: 6%; right: 2%; font-size: 3rem; animation-duration: 22s; color: #b3dcff; }
+        .sticker-3 { top: 15%; right: 8%; font-size: 2.8rem; animation-duration: 25s; color: #ffcfb0; }
+        .sticker-4 { bottom: 15%; left: 3%; font-size: 2.5rem; animation-duration: 20s; color: #c0f0d0; }
+        .sticker-5 { top: 30%; left: 15%; font-size: 2rem; animation: floatSticker 18s reverse; color: #f9b8d4; }
+
+        .portfolio-card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 56px 56px 48px 48px;
+            box-shadow: 0 30px 60px -10px #0c253a, 0 0 0 2px rgba(255, 255, 255, 0.7) inset;
+            padding: 30px 24px 36px;
+            position: relative;
+            z-index: 20;
+            animation: cardFloat 1s cubic-bezier(0.16, 1, 0.22, 1);
+            border: 1px solid rgba(255, 246, 210, 0.6);
+        }
+
+        @keyframes cardFloat {
+            0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* moving text banner (slow animated) */
+        .moving-banner {
+            background: linear-gradient(90deg, #f7d875, #f9b553, #f58f7e, #b39ddb, #7dc6ff);
+            background-size: 300% auto;
+            padding: 14px 0;
+            border-radius: 60px;
+            margin: 12px 0 22px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #0a263d;
+            box-shadow: 0 8px 18px rgba(0, 30, 50, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            animation: moveGradient 18s linear infinite, glowPulse 3s ease infinite;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: clip;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 8px 18px #ffdd9e; }
+            50% { box-shadow: 0 12px 28px #ffb27a; }
+            100% { box-shadow: 0 8px 18px #ffdd9e; }
+        }
+
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .avatar-frame {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffb347, #ff7e5f, #6a5acd);
+            padding: 4px;
+            box-shadow: 0 14px 24px -8px #102433;
+            animation: borderGlow 4s infinite alternate;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+            background: #fff;
+            display: block;
+        }
+
+        @keyframes borderGlow {
+            0% { box-shadow: 0 0 0 0 #ffe68f; }
+            100% { box-shadow: 0 0 20px 6px #fce38d; }
+        }
+
+        .name-title h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #0c2942, #315e88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .badge {
+            background: linear-gradient(145deg, #dc843a, #c95f8b, #5f9ea0);
+            color: white;
+            font-size: 0.9rem;
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 8px 20px -6px #331c0e;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* contact strip with Mandi, HP centered */
+        .contact-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 18px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 16px 20px;
+            border-radius: 60px;
+            margin: 16px 0 14px 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 12px 24px -14px #041c2b;
+            border: 2px solid rgba(255, 240, 180, 0.9);
+            justify-content: center;  /* centers all items including mandi */
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #09304b;
+            background: rgba(255,250,210,0.3);
+            padding: 4px 12px 4px 8px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: #db5f3e;
+        }
+
+        .contact-item a {
+            color: #0a2c44;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline #f07d4a;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 28px;
+            margin: 8px 0 16px 8px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            background: rgba(255, 255, 255, 0.9);
+            width: 58px;
+            height: 58px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 22px -8px #0b253a;
+            color: #2c577d;
+            font-size: 2.2rem;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 215, 120, 0.7);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.12) rotate(2deg);
+            background: #fee2b5;
+            color: #962d2d;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(145deg, #cc5a2a, #ab3f76, #2b6c9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 30px 0 12px 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            background: radial-gradient(circle at 30% 20%, #fdbb6b, #e85879);
+            -webkit-text-fill-color: white;
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 12px #993e3e;
+        }
+
+        .skill-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0 8px 0;
+        }
+
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #12456b;
+            box-shadow: 0 6px 16px -8px #1f3f57, 0 0 0 2px #fee2b5 inset;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .skill-pill:hover {
+            background: #fff3d1;
+            transform: translateY(-4px);
+            border-color: #ed9a4a;
+        }
+
+        .soft-skill-badge {
+            background: #fcf0dd;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a4d74;
+            border: 2px solid #ffcf9a;
+        }
+
+        .project-card, .intern-card, .edu-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px);
+            padding: 22px 22px;
+            border-radius: 42px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 240, 180, 0.8);
+            box-shadow: 0 12px 24px -14px #002642;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: #f7bd7a;
+        }
+
+        .project-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: linear-gradient(145deg, #b4492a, #8a3d83);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intern-meta {
+            color: #7a4f2b;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .project-desc {
+            margin-top: 10px;
+            color: #0b2f44;
+            border-left: 5px solid #ffac6b;
+            padding-left: 18px;
+        }
+
+        hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, #fdaa8b, #ffe29c, #b9a9fd);
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+
+        .achievement-item {
+            display: flex;
+            gap: 16px;
+            margin: 14px 0;
+            align-items: center;
+            background: #fffcf0;
+            padding: 14px 22px;
+            border-radius: 50px;
+            border: 2px solid #ffe5b4;
+            transition: 0.2s;
+            font-weight: 500;
+            color: #074163;
+        }
+
+        .achievement-item i {
+            font-size: 2rem;
+            color: #f0823f;
+        }
+
+        .inline-icon-link {
+            background: #feeec7;
+            border-radius: 60px;
+            padding: 10px 26px 10px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid white;
+            color: #1d4663;
+            transition: 0.2s;
+        }
+
+        .inline-icon-link:hover {
+            background: white;
+            border-color: #f7b773;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 36px;
+            color: #214963;
+            font-weight: 500;
+            background: rgba(255,255,200,0.6);
+            padding: 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body>
+    <!-- colorful floating stickers / logos (decorative) -->
+    <div class="sticker sticker-1"><i class="fas fa-laptop-code"></i></div>
+    <div class="sticker sticker-2"><i class="fas fa-cogs"></i></div>
+    <div class="sticker sticker-3"><i class="fas fa-robot"></i></div>
+    <div class="sticker sticker-4"><i class="fas fa-database"></i></div>
+    <div class="sticker sticker-5"><i class="fas fa-paint-brush"></i></div>
+
+    <div class="portfolio-card">
+        <!-- profile photo with colorful glow -->
+        <div class="profile-row">
+            <div class="avatar-frame">
+                <!-- profile image (replace with your actual photo) -->
+                <img src="c:\Users\HP\OneDrive\Videos\Pictures\Pictures\Profile.jpg" alt="Rohit profile">
+            </div>
+            <div class="name-title">
+                <h1>Rohit Chauhan</h1>
+                <span class="badge"><i class="fas fa-microchip"></i> Comp. Engg. Diploma</span>
+            </div>
+        </div>
+
+        <!-- moving / animated text banner (slow speed) -->
+        <div class="moving-banner">
+            ⚡ mandi, himachal pradesh ⚡
+        </div>
+
+        <!-- contact strip – mandi hp centered (appears in center due to flex justify-center) -->
+        <div class="contact-strip">
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:980578275">980578275</a></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:rohit2005c@gmail.com">rohit2005c</a></div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span style="font-weight:700;">Mandi, HP</span></div>
+        </div>
+<center>
+ <!-- social icons bigger & colorful -->
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/rohit-2005c/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/rohit2005ch" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+</center>
+       
+        <!-- about me -->
+        <div class="section-title"><i class="fas fa-user-astronaut"></i> About me</div>
+        <div style="background: rgba(255,240,210,0.5); padding: 20px 24px; border-radius: 48px; border: 2px solid #ffdeaa;">
+            <p style="color:#1e3f5c;">🎯 Diploma student in <strong>Computer Engineering</strong> with strong Python, C, MySQL, web. Internships in dev & design. Quick learner, problem solver.</p>
+        </div>
+
+        <!-- technical skills -->
+        <div class="section-title"><i class="fas fa-code"></i> Tech skills</div>
+        <div class="skill-pill-container">
+            <span class="skill-pill">Python</span><span class="skill-pill">C</span><span class="skill-pill">PHP</span>
+            <span class="skill-pill">HTML/CSS</span><span class="skill-pill">JS</span><span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Figma</span><span class="skill-pill">Photoshop</span><span class="skill-pill">GUI</span><span class="skill-pill">DBMS</span>
+        </div>
+
+        <!-- soft skills -->
+        <div class="section-title"><i class="fas fa-face-smile"></i> Soft skills</div>
+        <div class="skill-pill-container">
+            <span class="soft-skill-badge">🧠 Problem Solving</span>
+            <span class="soft-skill-badge">🔁 Adaptability</span>
+            <span class="soft-skill-badge">🤝 Teamwork</span>
+            <span class="soft-skill-badge">⏰ Time Mgmt</span>
+        </div>
+
+        <!-- education -->
+        <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+        <div class="edu-item">
+            <div style="font-weight:800; font-size:1.3rem; color:#1c5780;">ABVGIET Pragtinagar</div>
+            <div><strong>Diploma Comp. Engg.</strong> (2023–26) CGPA 7.95</div>
+            <div style="margin-top:6px;">Senior Secondary 74% · Matriculation 77%</div>
+            <div style="color:#d9682e;">Govt. Model School Janjehli (Mandi)</div>
+        </div>
+
+        <!-- internships -->
+        <div class="section-title"><i class="fas fa-briefcase"></i> Internships</div>
+        <div class="intern-card"><div class="project-title"><i class="fas fa-paint-brush"></i> Graphics Design</div><div class="intern-meta">Advance Tech, Jul 2025 (4w)</div><div class="project-desc">Logos, UI layouts with Figma & PS.</div></div>
+        <div class="intern-card"><div class="project-title"><i class="fab fa-python"></i> Python Intern</div><div class="intern-meta">Advance Tech, Jan 2025 (3w)</div><div class="project-desc">GUI Calculator (Tkinter).</div></div>
+        <div class="intern-card"><div class="project-title"><i class="fas fa-c"></i> C Programming</div><div class="intern-meta">Advance Tech, Aug 2024 (45d)</div><div class="project-desc">Algorithmic challenges, structured prog.</div></div>
+
+        <!-- projects -->
+        <div class="section-title"><i class="fas fa-diagram-project"></i> Projects</div>
+        <div class="project-card"><div class="project-title"><i class="fas fa-globe"></i> e-Learning Website</div><div class="project-desc">Responsive edu platform, UI/UX focus (HTML, CSS, JS).</div></div>
+        <div class="project-card"><div class="project-title"><i class="fas fa-clipboard-check"></i> Attendance Management</div><div class="project-desc">Web‑based tool with MySQL backend (HTML, CSS, JS).</div></div>
+
+        <!-- certs & achievements -->
+        <div class="section-title"><i class="fas fa-medal"></i> Achievements</div>
+        <div class="achievement-item"><i class="fas fa-certificate"></i> Latest Trend In Robotics</div>
+        <div class="achievement-item"><i class="fas fa-certificate"></i> Digital Productivity with AI</div>
+        <div class="achievement-item"><i class="fas fa-certificate"></i> Java Assessment</div>
+        <div class="achievement-item"><i class="fas fa-medal"></i> Networks Competition (ABVGIFT 2025)</div>
+        <div class="achievement-item"><i class="fas fa-medal"></i> Career Guidance (Grad Guru 2026)</div>
+
+    <script>
+        document.querySelectorAll('a').forEach(a => {
+            if (!a.getAttribute('target')) a.setAttribute('target', '_blank');
+        });
+    </script>
+</body>
+</html>
